@@ -9,7 +9,7 @@ tasks:
   lint:
     help: "Run whitespace check and every pre-commit hook over the whole repo"
     bash: |
-      whitespace -r
+      whitespace -r --check
       # The public rust-ci.yml runner ships pipx but not pre-commit; a missing pipx still fails.
       if command -v pre-commit >/dev/null; then
         pre-commit run --all-files
